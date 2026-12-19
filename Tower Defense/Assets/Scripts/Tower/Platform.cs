@@ -7,8 +7,12 @@ public class Platform : MonoBehaviour
 {
     public static event Action<Platform> onPlatformClicked;
     [SerializeField] private LayerMask platformLayerMask;
+    public static bool towerPanelOpen { get; set; } = false;
     private void Update()
     {
+        if (towerPanelOpen || Time.timeScale == 0f)
+            return;
+
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Vector2 worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
@@ -23,5 +27,9 @@ public class Platform : MonoBehaviour
                 }
             }
         }
+    }
+    public void PlaceTower(TowerData data)
+    {
+        Instantiate(data.prefab, transform.position, Quaternion.identity, transform);
     }
 }

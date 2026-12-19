@@ -18,3 +18,6 @@ MonoBehaviour:
   projectileDuration: 0.5
   projectileSize: 0.7
   damage: 0.1
+  cost: 75
+  sprite: {fileID: -1401025463511422960, guid: 11e58a3e54f7cc44da21b7110cf82b16, type: 3}
+  prefab: {fileID: 591482037062897647, guid: ef447ce7d5c2b7642a209ff263f952fe, type: 3}
